@@ -1,0 +1,64 @@
+# Default configuration for Airflow Provider Distribution Development workflow
+#
+# This file controls the behavior of the scaffolding, testing, and release tools.
+
+# Provider metadata defaults
+provider:
+  # Airflow compatibility
+  min_airflow_version: "3.0.0"
+  # Default provider state for new providers
+  default_state: "ready"
+  # Package naming prefix
+  package_prefix: "apache-airflow-providers"
+  # Source layout style
+  source_layout: "src"
+
+# Scaffolding configuration
+scaffolding:
+  # Base directory where providers are created
+  output_dir: "output"
+  # Template directory
+  template_dir: "templates"
+  # Components to scaffold by default
+  default_components:
+    - hooks
+    - operators
+    - sensors
+  # Whether to generate test directories
+  generate_tests: true
+  # Whether to generate example DAGs
+  generate_examples: true
+
+# Testing configuration
+testing:
+  # Test runner
+  runner: "pytest"
+  # Default test markers to run
+  default_markers:
+    - "unit"
+  # Coverage threshold (percentage)
+  coverage_threshold: 80
+  # Provider schema validation
+  validate_provider_yaml: true
+
+# Documentation configuration
+documentation:
+  # Documentation builder
+  builder: "sphinx"
+  # Theme
+  theme: "sphinx_rtd_theme"
+  # Output format
+  output_format: "html"
+  # Auto-generate API reference
+  auto_api_reference: true
+
+# Release configuration
+release:
+  # GPG signing identity (override with SIGN_WITH env var)
+  sign_with: "apache.org"
+  # PyPI repository
+  pypi_repository: "https://upload.pypi.org/legacy/"
+  # SVN base URL for Apache releases
+  svn_base_url: "https://dist.apache.org/repos/dist"
+  # Generate SHA-512 checksums
+  generate_checksums: true
